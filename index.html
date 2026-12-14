@@ -27,6 +27,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .logo{display:flex;flex-direction:column;line-height:1}
 .logo small{font-size:.62rem;letter-spacing:.3em;font-weight:500}
 .logo b{font-size:1.7rem;font-weight:700;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 4px 12px rgba(27,43,91,.15);background:#fff}
 .c1{color:var(--blue)}.c2{color:var(--gold)}.c3{color:var(--coral)}.c4{color:var(--teal)}
 .links{display:flex;gap:28px;font-weight:500;font-size:.95rem;color:var(--ink2)}
 .links a:hover{color:var(--coral)}
@@ -82,7 +84,8 @@ section{padding:96px 0}
 /* SOBRE */
 .about{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .about .pic{border-radius:30px;overflow:hidden;box-shadow:0 20px 40px rgba(27,43,91,.14);transform:rotate(-1.5deg)}
-.about .pic img{width:100%;display:block}
+.about .pic img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+.about .pic{max-width:440px;justify-self:center}
 .about h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;margin:12px 0 14px}
 .about p{color:var(--ink2);margin-bottom:14px}
 .checks{list-style:none;margin:18px 0 26px;display:grid;gap:10px}
@@ -109,6 +112,17 @@ input,select{width:100%;margin-top:4px;padding:13px 16px;border-radius:14px;bord
 .local p{color:var(--ink2);margin-bottom:8px}
 @media(max-width:900px){.local{grid-template-columns:1fr}}
 
+/* MOMENTOS */
+.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.moment{margin:0;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(27,43,91,.08)}
+.moment img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.moment p{padding:14px 18px;font-weight:500;font-size:.95rem}
+.insta{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:30px;background:var(--yellow);border-radius:26px}
+.insta img{width:110px;height:110px;border-radius:50%;background:#fff;box-shadow:0 8px 20px rgba(27,43,91,.15)}
+.insta h3{font-size:1.25rem}
+@media(max-width:900px){.moments{grid-template-columns:1fr 1fr}.insta{grid-column:1/-1}}
+@media(max-width:520px){.moments{grid-template-columns:1fr}}
+
 footer{padding:40px 0 90px;text-align:center;color:var(--ink2);font-size:.9rem;border-top:1px solid var(--line)}
 footer .logo{align-items:center;margin-bottom:10px}
 .credit{margin-top:14px;font-size:.8rem;opacity:.75}
@@ -125,8 +139,8 @@ footer .logo{align-items:center;margin-bottom:10px}
 
 <nav>
   <div class="wrap">
-    <a href="#topo" class="logo" aria-label="Colégio Cebel"><small>COLÉGIO</small><b><span class="c1">C</span><span class="c2">E</span><span class="c3">B</span><span class="c4">E</span><span class="c1">L</span> 🦉</b></a>
-    <div class="links"><a href="#sobre">Sobre</a><a href="#atividades">Atividades</a><a href="#visita">Matrícula</a><a href="#local">Localização</a></div>
+    <a href="#topo" class="brand" aria-label="Colégio Cebel"><img src="assets/logo-coruja.jpg" alt="Coruja do Colégio Cebel"><span class="logo"><small>COLÉGIO</small><b><span class="c1">C</span><span class="c2">E</span><span class="c3">B</span><span class="c4">E</span><span class="c1">L</span></b></span></a>
+    <div class="links"><a href="#sobre">Sobre</a><a href="#atividades">Atividades</a><a href="#momentos">Momentos</a><a href="#visita">Matrícula</a><a href="#local">Localização</a></div>
     <a href="#visita" class="btn btn-coral btn-sm">Agendar visita</a>
   </div>
 </nav>
@@ -175,7 +189,7 @@ footer .logo{align-items:center;margin-bottom:10px}
 
 <section id="sobre" style="padding-top:20px">
   <div class="wrap about">
-    <div class="pic reveal"><img src="assets/sala.jpg" alt="Ambiente do Colégio Cebel" loading="lazy"></div>
+    <div class="pic reveal"><img src="assets/real-1ano.jpg" alt="Sala do Colégio Cebel decorada com flores, com óculos escritos Vem 1º ano" loading="lazy"></div>
     <div class="reveal">
       <span class="eyebrow">SOBRE O CEBEL</span>
       <h2>Uma escola de bairro, com atenção de perto.</h2>
@@ -186,6 +200,17 @@ footer .logo{align-items:center;margin-bottom:10px}
         <li>Ballet e natação na formação</li>
       </ul>
       <a href="#visita" class="btn btn-coral">Conhecer a escola</a>
+    </div>
+  </div>
+</section>
+
+<section id="momentos" style="padding-top:20px">
+  <div class="wrap">
+    <div class="title reveal"><span class="eyebrow">MOMENTOS DO CEBEL</span><h2>Um pouco do nosso dia a dia</h2><p>Cada conquista vira festa por aqui.</p></div>
+    <div class="moments">
+      <figure class="moment reveal"><img src="assets/real-1ano.jpg" alt="Sala decorada para receber o 1º ano" loading="lazy"><p>Tudo pronto para o 1º ano</p></figure>
+      <figure class="moment reveal"><img src="assets/real-festa.jpg" alt="Bolo da Aula da Saudade do ABC" loading="lazy"><p>Aula da Saudade do ABC</p></figure>
+      <a class="insta reveal" href="https://www.instagram.com/colegio_cebel/" target="_blank" rel="noopener"><img src="assets/logo-coruja.jpg" alt=""><h3>Veja mais no Instagram</h3><span class="btn btn-coral btn-sm">@colegio_cebel</span></a>
     </div>
   </div>
 </section>
@@ -231,7 +256,7 @@ footer .logo{align-items:center;margin-bottom:10px}
 
 <footer>
   <div class="wrap">
-    <div class="logo"><small>COLÉGIO</small><b><span class="c1">C</span><span class="c2">E</span><span class="c3">B</span><span class="c4">E</span><span class="c1">L</span> 🦉</b></div>
+    <div class="logo"><img src="assets/logo-coruja.jpg" alt="" style="width:64px;height:64px;border-radius:50%;margin:0 auto 8px;background:#fff"><small>COLÉGIO</small><b><span class="c1">C</span><span class="c2">E</span><span class="c3">B</span><span class="c4">E</span><span class="c1">L</span> 🦉</b></div>
     <p>Educação Infantil e Ensino Fundamental · Tejipió, Recife/PE</p>
     <p><a href="https://www.instagram.com/colegio_cebel/" target="_blank" rel="noopener">@colegio_cebel</a></p>
     <p class="credit">Demonstração criada por Barnabé Digital · @barnabedigital</p>
